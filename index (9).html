@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question For You</title>
+    <style>
+        /* Import a cute font */
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+        /* Basic setup */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Prevents scrollbars when 'Yes' gets big */
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Container for the animated background images */
+        #background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Place it behind everything */
+        }
+
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: fadeAndZoom 55s infinite; /* 11 images * 5s each */
+        }
+
+        /* Animation keyframes */
+        @keyframes fadeAndZoom {
+            0%, 9.09%, 100% { 
+                opacity: 0;
+                transform: scale(1);
+            }
+            1.82%, 7.27% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Stagger the animations for each image */
+        .bg-image:nth-child(1) { animation-delay: 0s; background-image: url('https://i.imgur.com/R7A0j5R.jpeg'); }
+        .bg-image:nth-child(2) { animation-delay: 5s; background-image: url('https://i.imgur.com/DdbjASv.jpeg'); }
+        .bg-image:nth-child(3) { animation-delay: 10s; background-image: url('https://i.imgur.com/avuVRff.jpeg'); }
+        .bg-image:nth-child(4) { animation-delay: 15s; background-image: url('https://i.imgur.com/0ZyKoyi.jpeg'); }
+        .bg-image:nth-child(5) { animation-delay: 20s; background-image: url('https://i.imgur.com/tnBrAbF.jpeg'); }
+        .bg-image:nth-child(6) { animation-delay: 25s; background-image: url('https://i.imgur.com/12hZaYX.jpeg'); }
+        .bg-image:nth-child(7) { animation-delay: 30s; background-image: url('https://i.imgur.com/a5nXYlk.jpeg'); }
+        .bg-image:nth-child(8) { animation-delay: 35s; background-image: url('https://i.imgur.com/xBgNzxU.jpeg'); }
+        .bg-image:nth-child(9) { animation-delay: 40s; background-image: url('https://i.imgur.com/mam9IQQ.jpeg'); }
+        .bg-image:nth-child(10) { animation-delay: 45s; background-image: url('https://i.imgur.com/GiwKUtS.jpeg'); }
+        .bg-image:nth-child(11) { animation-delay: 50s; background-image: url('https://i.imgur.com/MoZki4i.jpeg'); }
+        
+        /* Main content styling */
+        #content-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: rgba(0, 0, 0, 0.5); /* Dark overlay for readability */
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            margin-bottom: 20px;
+        }
+
+        #plea-text {
+            font-size: 1.5rem;
+            min-height: 2.5rem; /* Reserve space to prevent layout shift */
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .buttons-container {
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            padding: 15px 30px;
+            margin: 0 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease; /* Smooth transitions */
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+        }
+
+        #yes-button {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+
+        #no-button {
+            background-color: #f44336; /* Red */
+            color: white;
+        }
+        
+        /* Final success message screen */
+        #success-message {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        #success-message h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: #ffc107; /* A happy yellow */
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+        
+        #success-gif {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div id="background-container">
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+        <div class="bg-image"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="content-container">
+        <h1>Will you be my gf alpha hubby?</h1>
+        <p id="plea-text"></p>
+        <div class="buttons-container">
+            <button id="yes-button">Yes</button>
+            <button id="no-button">No</button>
+        </div>
+    </div>
+    
+    <!-- Success Screen (Initially Hidden) -->
+    <div id="success-message">
+        <h2>YAY! I KNEW IT! I LOVE YOU! ❤️</h2>
+        <img id="success-gif" src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Celebration GIF">
+    </div>
+
+    <script>
+        const noButton = document.getElementById('no-button');
+        const yesButton = document.getElementById('yes-button');
+        const pleaText = document.getElementById('plea-text');
+        const contentContainer = document.getElementById('content-container');
+        const successMessage = document.getElementById('success-message');
+
+        let noClickCount = 0;
+        let yesButtonSize = 1;
+        
+        // Messages to show when she clicks "No"
+        const pleaMessages = [
+            "Please Be My Gf...",
+            "Please....",
+            "Pretty please?",
+            "Don't do this to me :(",
+            "I'm going to cry...",
+            "You're breaking my heart ;(",
+            "Okay, last chance!",
+            "This button is useless now"
+        ];
+
+        noButton.addEventListener('click', () => {
+            noClickCount++;
+            
+            // Make Yes button bigger
+            yesButtonSize += 0.5;
+            yesButton.style.transform = `scale(${yesButtonSize})`;
+
+            // Make No button smaller
+            noButton.style.transform = `scale(${1 - noClickCount * 0.1})`;
+
+            // Update the plea message
+            if (noClickCount <= pleaMessages.length) {
+                pleaText.textContent = pleaMessages[noClickCount - 1];
+            }
+
+            // After a few clicks, make the Yes button cover the whole screen
+            if (noClickCount === 5) {
+                pleaText.textContent = "I'm not giving you a choice anymore!";
+            }
+            
+            if (noClickCount > 7) {
+                noButton.style.display = 'none'; // Hide the 'No' button completely
+                yesButton.style.position = 'fixed';
+                yesButton.style.top = '0';
+                yesButton.style.left = '0';
+                yesButton.style.width = '100vw';
+                yesButton.style.height = '100vh';
+                yesButton.style.borderRadius = '0';
+                yesButton.style.fontSize = '5rem';
+                yesButton.textContent = 'THERE IS ONLY ONE OPTION';
+            }
+        });
+
+        yesButton.addEventListener('click', () => {
+            // Hide the question and buttons
+            contentContainer.style.display = 'none';
+            // Show the success message
+            successMessage.style.display = 'flex';
+        });
+    </script>
+
+</body>
+</html>
